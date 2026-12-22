@@ -150,7 +150,11 @@ export class PodBashWatcher {
 
   private stopped = false
 
-  constructor(private readonly options: PodBashWatcherOptions) {}
+  private readonly options: PodBashWatcherOptions
+
+  constructor(options: PodBashWatcherOptions) {
+    this.options = options
+  }
 
   /**
    * How many commands the agent is still waiting on.

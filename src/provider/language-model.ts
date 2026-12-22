@@ -162,12 +162,16 @@ export class DustLanguageModel implements LanguageModelV3 {
   readonly provider = DUST_PROVIDER_ID
   readonly supportedUrls = {}
   readonly threads: DustThreadStore
+  readonly modelId: string
+  readonly settings: DustSettings
 
   constructor(
-    readonly modelId: string,
-    readonly settings: DustSettings,
+    modelId: string,
+    settings: DustSettings,
     deps: { readonly threads?: DustThreadStore } = {},
   ) {
+    this.modelId = modelId
+    this.settings = settings
     this.threads = deps.threads ?? sharedThreads
   }
 

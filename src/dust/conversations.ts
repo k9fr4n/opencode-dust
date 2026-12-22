@@ -86,8 +86,11 @@ const TERMINAL_EVENT_TYPES = new Set([
 export class DustConversationGoneError extends Error {
   override readonly name = 'DustConversationGoneError'
 
-  constructor(readonly conversationId: string, cause: DustApiError) {
+  readonly conversationId: string
+
+  constructor(conversationId: string, cause: DustApiError) {
     super(`Dust conversation ${conversationId} is no longer available.`, { cause })
+    this.conversationId = conversationId
   }
 }
 
