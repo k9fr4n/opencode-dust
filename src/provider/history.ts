@@ -44,8 +44,11 @@ interface Rendered {
  */
 export class DustThreadStore {
   private readonly threads = new Map<string, string>()
+  private readonly capacity: number
 
-  constructor(private readonly capacity = DEFAULT_CAPACITY) {}
+  constructor(capacity = DEFAULT_CAPACITY) {
+    this.capacity = capacity
+  }
 
   /**
    * Read the conversation holding a history, marking it recently used.

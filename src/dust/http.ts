@@ -40,16 +40,23 @@ export type DustFailureKind =
 export class DustApiError extends Error {
   override readonly name = 'DustApiError'
 
+  /** The HTTP status Dust answered with. */
+  readonly status: number
+  /** How callers should react. */
+  readonly kind: DustFailureKind
+  /** Dust's own `error.type` discriminator, absent when the body was not a Dust error. */
+  readonly code: string | undefined
+
   constructor(
-    /** The HTTP status Dust answered with. */
-    readonly status: number,
-    /** How callers should react. */
-    readonly kind: DustFailureKind,
-    /** Dust's own `error.type` discriminator, absent when the body was not a Dust error. */
-    readonly code: string | undefined,
+    status: number,
+    kind: DustFailureKind,
+    code: string | undefined,
     message: string,
   ) {
     super(message)
+    this.status = status
+    this.kind = kind
+    this.code = code
   }
 }
 

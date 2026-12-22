@@ -31,17 +31,22 @@ const SLOW_DOWN_STEP_MS = 5_000
 export class WorkosAuthError extends Error {
   override readonly name = 'WorkosAuthError'
 
+  /** WorkOS's `error` discriminator, when it sent one. */
+  readonly code: string | undefined
+  /**
+   * Whether the stored grant is unusable and the human must log in again.
+   * False for transport and availability failures, which retrying can fix.
+   */
+  readonly requiresReauthentication: boolean
+
   constructor(
-    /** WorkOS's `error` discriminator, when it sent one. */
-    readonly code: string | undefined,
-    /**
-     * Whether the stored grant is unusable and the human must log in again.
-     * False for transport and availability failures, which retrying can fix.
-     */
-    readonly requiresReauthentication: boolean,
+    code: string | undefined,
+    requiresReauthentication: boolean,
     message: string,
   ) {
     super(message)
+    this.code = code
+    this.requiresReauthentication = requiresReauthentication
   }
 }
 

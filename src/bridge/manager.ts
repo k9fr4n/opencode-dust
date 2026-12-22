@@ -88,8 +88,11 @@ type Turn = { readonly agent: string; readonly messageID: string }
 export class BridgeManager {
   private readonly sessions = new Map<string, Watched>()
   private readonly turns = new Map<string, Turn>()
+  private readonly options: BridgeManagerOptions
 
-  constructor(private readonly options: BridgeManagerOptions) {}
+  constructor(options: BridgeManagerOptions) {
+    this.options = options
+  }
 
   /**
    * A Dust turn for this session has started streaming.
